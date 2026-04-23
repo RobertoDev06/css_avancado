@@ -1,0 +1,37 @@
+*{
+    margin: 0;                 /* Remove margens padrão de todos os elementos */
+    padding: 0;                /* Remove espaçamentos internos padrão */
+    box-sizing: border-box;    /* Faz width/height incluírem borda e padding */
+}
+
+body{
+    width: 100%;               /* Ocupa toda a largura da tela */
+    min-height: 100vh;         /* Altura mínima igual à altura da tela */
+    display: flex;             /* Ativa o Flexbox */
+    align-items: center;       /* Centraliza verticalmente */
+    justify-content: center;   /* Centraliza horizontalmente */
+}
+
+.carregando{
+    width: 60px;               /* Largura do loader */
+    height: 60px;              /* Altura do loader (igual à largura) */
+    /* width e height precisam serem iguais  */
+
+    background-color: transparent; /* Fundo transparente */
+    display: block;            /* Elemento exibido como bloco */
+    border: 12px solid crimson;/* Borda grossa e vermelha */
+    border-radius: 50%;        /* Deixa o elemento circular */
+    border-top: 12px solid transparent; /* Parte superior invisível (efeito de giro) */
+
+    animation: loading 1s ease-in-out infinite; /* Animação contínua de rotação */
+}
+
+@keyframes loading{
+    0% {
+        transform: rotate(0deg);    /* Começa sem rotação */
+    }
+
+    100% {
+        transform: rotate(360deg);  /* Gira completamente */
+    }
+}

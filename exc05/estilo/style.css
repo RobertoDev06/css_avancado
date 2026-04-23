@@ -1,0 +1,33 @@
+*{
+    margin: 0;                 /* Remove margens padrão */
+    padding: 0;                /* Remove espaçamentos internos */
+    box-sizing: border-box;    /* Inclui borda e padding no cálculo do tamanho */
+}
+
+html, body{
+    height: 100%;              /* Garante que a página ocupe 100% da altura da tela */
+}
+
+.img{
+    width: 100%;               /* Ocupa toda a largura */
+    height: 100%;              /* Ocupa toda a altura */
+    background-image: url(imagem.jpg01.jpg); /* Define a imagem de fundo */
+    background-position: center; /* Centraliza a imagem */
+    background-size: cover;    /* Ajusta a imagem para cobrir todo o elemento */
+    background-repeat: no-repeat; /* Evita repetição da imagem */
+}
+
+.overlay{
+    width: 100%;               /* Largura total */
+    height: 100%;              /* Altura total */
+    position: absolute;        /* Posiciona sobre a imagem */
+    top: 0;                    /* Alinha no topo */
+    left: 0;                   /* Alinha à esquerda */
+    background-image: linear-gradient(280deg, red, yellow, blue); /* Gradiente colorido */
+    opacity: 0;                /* Overlay invisível inicialmente */
+}
+
+.overlay:hover{
+    opacity: 0.8;              /* Torna o overlay visível ao passar o mouse */
+    transition: 1.3s ease-in-out; /* Transição suave de aparecimento */
+}

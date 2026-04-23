@@ -1,0 +1,41 @@
+*{
+    margin: 0; /* Remove as margens padrão de todos os elementos */
+    padding: 0; /* Remove o espaçamento interno padrão */
+    box-sizing: border-box; /* Faz width e height incluírem padding e border */
+    font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    /* Define a fonte padrão do site */
+}
+
+.box-degrade{
+    width: 100%; /* Ocupa 100% da largura da tela */
+    height: 100vh; /* Ocupa 100% da altura da tela (viewport) */
+    padding: 300px 0; /* Espaçamento interno em cima e embaixo */
+    display: flex; /* Ativa o Flexbox */
+    align-items: center; /* Centraliza verticalmente os itens */
+    justify-content: center; /* Centraliza horizontalmente os itens */
+    background-image: linear-gradient(
+        to left, /* Direção do degradê (da direita para a esquerda) */
+        rgb(113, 113, 236), /* Cor azul */
+        rgb(236, 140, 105), /* Cor laranja */
+        rgb(197, 89, 89), /* Cor vermelha */
+        rgba(226, 226, 93, 0.87) /* Cor amarela com transparência */
+    ); 
+    background-size: 500% 1000%; /* Aumenta o tamanho do fundo para permitir a animação */
+    animation: degrade-animado 5s infinite alternate;
+    /* Aplica a animação, dura 5s, repete infinitamente e vai e volta */
+}
+
+.box-degrade h1{
+    color: white; /* Define a cor do texto */
+    font-weight: lighter; /* Deixa a fonte mais fina */
+}
+
+@keyframes degrade-animado {
+    0%{
+        background-position-x: 0%; /* Começa o fundo na posição inicial */
+    }
+
+    100% {
+        background-position-x: 100%; /* Move o fundo até o final no eixo X */
+    }
+}

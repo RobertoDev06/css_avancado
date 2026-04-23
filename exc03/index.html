@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br"> <!-- Define o idioma da página como português -->
+<head>
+    <meta charset="UTF-8"> <!-- Permite usar acentos e caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz o site funcionar bem no celular -->
+
+    <title>Antes e Depois</title> <!-- Título da aba do navegador -->
+
+    <style>
+        *{
+            margin: 0;          /* Remove margens padrão */
+            padding: 0;         /* Remove espaçamentos internos */
+            box-sizing: border-box; /* Facilita o controle de tamanho */
+        }
+
+        body {
+            width: 100%;        /* Ocupa toda a largura da tela */
+            height: 100vh;      /* Ocupa toda a altura da tela */
+            display: flex;      /* Ativa o Flexbox */
+            align-items: center;/* Centraliza verticalmente */
+            justify-content: center; /* Centraliza horizontalmente */
+        }
+
+        .box-img{
+            width: 550px;       /* Largura da caixa */
+            height: 350px;      /* Altura da caixa */
+            position: relative; /* Permite posicionar filhos com absolute */
+            overflow: hidden;   /* Esconde o que sair da caixa */
+            border-radius: 20px;/* Cantos arredondados */
+        }
+
+        span {
+            padding: 10px;      /* Espaço interno do texto */
+            background-color: tomato; /* Cor de fundo */
+            color: white;       /* Cor do texto */
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            display: inline-block;
+            border-radius: 4px; /* Cantos arredondados */
+        }
+
+        .antes, .depois{
+            width: 100%;        /* Ocupa toda a caixa */
+            height: 100%;
+            background-size: cover; /* Imagem cobre toda a área */
+            position: absolute; /* Fica sobreposta */
+        }
+
+        .depois{
+            left: 100%;         /* Começa fora da tela (lado direito) */
+            transition: 1.5s ease-in-out; /* Animação suave */
+        }
+
+        .box-img:active .depois{
+            left: 0%;           /* Ao clicar, a imagem "Depois" aparece */
+        }
+    </style>
+</head>
+
+<body>
+     <div class="box-img"> <!-- Caixa principal que segura as duas imagens -->
+        
+
+        <div class="antes" style="background-image: url(imagem/imagem.jpg01.jpg);"> <!-- Imagem ANTES -->
+            <span>Antes</span>
+        </div>
+
+        <div class="depois" style="background-image: url(imagem/imagem.jpg02.jpg);"> <!-- Imagem DEPOIS -->
+            <span>Depois</span>
+        </div>
+     </div>
+</body>
+</html>

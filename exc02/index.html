@@ -1,0 +1,77 @@
+<!DOCTYPE html> <!-- Define que o documento é HTML5 -->
+<html lang="pt-br"> <!-- Define o idioma da página -->
+<head>
+    <meta charset="UTF-8"> <!-- Permite acentos e caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Ajusta o layout para celular -->
+
+    <title>Efeito Glass</title> 
+
+    <style> 
+
+        *{ /* Seleciona TODOS os elementos */
+            margin: 0;              /* Remove margens padrão */
+            padding: 0;             /* Remove espaçamentos */
+            box-sizing: border-box; /* Facilita cálculo de tamanho */
+            font-family: Arial, Helvetica, sans-serif; /* Fonte padrão */
+        }
+
+        body{ /* Estiliza o corpo da página */
+            width: 100%;            /* Largura total */
+            min-height: 100vh;      /* Altura mínima da tela */
+            background-image: url(imagem/imagem.jpg); /* Imagem de fundo */
+            background-size: cover; /* Imagem cobre a tela */
+            background-position: center; /* Centraliza imagem */
+            background-repeat: no-repeat; /* Não repete */
+
+            display: flex;          /* Ativa Flexbox */
+            align-items: center;    /* Centraliza verticalmente */
+            justify-content: center;/* Centraliza horizontalmente */
+        }
+
+        .container{ /* Caixa principal */
+            width: 100%;            /* Ocupa toda largura possível */
+            max-width: 500px;       /* Limite máximo */
+            background-color: transparent; /* Fundo transparente */
+            padding: 35px;          /* Espaço interno */
+            border: 2px solid white;/* Borda branca */
+
+            backdrop-filter: blur(0px); /* Sem desfoque inicial */
+            overflow: hidden;       /* Esconde conteúdo fora */
+
+            transition: backdrop-filter 1s ease-in-out;
+            /* Animação suave do desfoque */
+        }
+
+        .texto{ /* Área do texto */
+            color: white;           /* Texto branco */
+            position: relative;     /* Permite mover */
+            top: 200px;             /* Texto começa escondido embaixo */
+            transition: top 1s ease-in-out;
+            /* Animação do texto subindo */
+        }
+
+        .container:hover{ /* Quando passa o mouse no container */
+            backdrop-filter: blur(10px); /* Aplica desfoque */
+        }
+
+        .container:hover .texto{ /* Texto quando o container é hover */
+            top: 0;                /* Texto sobe para posição normal */
+        }
+
+    </style>
+</head>
+
+<body> <!-- Corpo da página -->
+
+    <div class="container"> <!-- Caixa com efeito glass -->
+
+        <div class="texto"> <!-- Conteúdo animado -->
+            <h1>Bom dia!</h1> <!-- Título -->
+            <p>Texto de exemplo para efeito visual.</p> <!-- Parágrafo -->
+        </div>
+
+    </div>
+
+</body>
+</html>
