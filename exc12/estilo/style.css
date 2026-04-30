@@ -1,0 +1,68 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #050505; /* Fundo escuro para destacar */
+}
+
+.btn-ripple {
+    position: relative;
+    padding: 20px 50px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 20px;
+    overflow: hidden; /* Corta a onda que sai do botão */
+    background: #333;
+    transition: 0.5s;
+}
+
+/* Criar a "onda" ou círculo */
+.btn-ripple::before {
+    content: '';
+    position: absolute;
+    top: var(--y, 50%); /* Posição dinâmica ou centralizada */
+    left: var(--x, 50%);
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: #ff0055; /* Cor do efeito */
+    border-radius: 50%;
+    transition: width 0.6s, height 0.6s;
+}
+
+/* Quando passa o rato, o círculo cresce até cobrir o botão */
+.btn-ripple::before {
+    content: '';
+    position: absolute;
+    /* Aqui o CSS lê as coordenadas do JavaScript */
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: #ff0055;
+    border-radius: 50%;
+    transition: width 0.6s, height 0.6s;
+}
+
+/* Garante que o texto (span) não desapareça atrás da cor */
+.btn-ripple span {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-ripple:hover {
+    color: #fff;
+    background: #ff0055; /* Cor final do botão */
+    transition-delay: 0.4s; /* Espera a onda crescer um pouco */
+}

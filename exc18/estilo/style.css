@@ -1,0 +1,61 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(to top, #c3ceff, #f0f3ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    width: 340px;
+    height: 80px;
+    border-radius: 20px;
+    border: none;
+    background-color: #00e700;
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative; /* Importante para as camadas ficarem atrás */
+    z-index: 1;
+}
+
+/* Criando as duas camadas de pulso */
+button::before, button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00e700;
+    border-radius: 20px;
+    z-index: -1; /* Fica atrás do botão principal */
+    opacity: .7;
+}
+
+/* Definição da animação */
+@keyframes pulsar {
+    100% {
+        transform: scale(1.5); /* Cresce 50% */
+        opacity: 0;           /* Desaparece */
+    }
+}
+
+/* Aplica a animação quando passa o mouse */
+button:hover::before {
+    animation: pulsar 2s ease-in-out infinite;
+}
+
+button:hover::after {
+    /* A segunda camada tem um atraso (delay) de 1 segundo para o efeito ficar alternado */
+    animation: pulsar 2s 1s ease-in-out infinite;
+}

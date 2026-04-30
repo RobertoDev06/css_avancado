@@ -1,0 +1,70 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Reset e Centralização do corpo */
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #212121;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* Estilo da lista */
+ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+}
+
+ul li {
+    margin: 0 30px;
+}
+
+/* Estilo do link (a) */
+ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    transition: .2s;
+    display: block;
+    position: relative; /* Necessário para o efeito ::before */
+    padding: 5px 10px;
+}
+
+/* Efeito nos outros itens quando um é focado */
+ul:hover li a {
+    opacity: .3;
+    transform: scale(1.2);
+}
+
+/* Garante que o item que está com o mouse em cima fique nítido */
+ul li a:hover {
+    opacity: 1;
+}
+
+/* Criação da barra/fundo animado */
+ul li a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ff497c;
+    z-index: -1;
+    transform-origin: right; /* Começa a sumir pela direita */
+    transform: scaleX(0);    /* Invisível por padrão */
+}
+
+/* Animação ao passar o mouse */
+ul li a:hover::before {
+    transform-origin: left;  /* Começa a aparecer pela esquerda */
+    transform: scaleX(1);    /* Fica visível */
+    transition: transform .2s;
+}
